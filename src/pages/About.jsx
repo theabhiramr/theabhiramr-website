@@ -2,11 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useTypewriter } from "../hooks/useTypewriter";
 import { Timeline, TechBadge, TechTile, SocialLinks } from "../components";
-import { profilePng } from "../assets";
+import {
+  profilePng,
+  evbuddyJpeg,
+  epiqsolutionsJpeg,
+  bmsJpeg,
+  drexelJpeg,
+  upfPng,
+} from "../assets";
 import { education } from "../constants/data";
 import { fadeUp, stagger, inViewOptions } from "../utils/animations";
 import { skills as techSkills } from "../constants/data";
 import { IoMdPin } from "react-icons/io";
+import { FiExternalLink } from "react-icons/fi";
 
 const skills = [
   "Full Stack Development",
@@ -19,7 +27,32 @@ const skills = [
   "Kanban",
   "Agentic AI",
 ];
-
+function InlineLink({ href, logo, children }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group text-muted hover:text-accent primary focus-visible:ring-accent/50 rounded-sm px-2 whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none"
+    >
+      {logo && (
+        <img
+          src={logo}
+          alt=""
+          className="mr-1.5 inline-block h-4 w-4 rounded object-cover align-[-0.2em] lg:h-5 lg:w-5 lg:align-[-0.25em]"
+        />
+      )}
+      <span className="underline decoration-dotted decoration-1 underline-offset-4">
+        {children}
+      </span>
+      <FiExternalLink
+        aria-hidden="true"
+        className="ml-1 inline-block h-3 w-3 align-baseline opacity-60 transition-[opacity,transform] group-hover:translate-x-px group-hover:-translate-y-px group-hover:opacity-100"
+      />
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
+  );
+}
 function ScrollReveal({ children, className }) {
   const ref = useRef(null);
   const isInView = useInView(ref, inViewOptions);
@@ -179,26 +212,17 @@ export default function About() {
               className="text-muted font-inter text-[15px] leading-relaxed lg:text-lg"
             >
               I am an Honors CS student at{" "}
-              <a
-                href="https://drexel.edu/cs"
-                rel="noopener noreferrer"
-                target="_blank"
-                className="text-muted hover:text-accent"
-              >
+              <InlineLink href="https://drexel.edu/cci/" logo={drexelJpeg}>
                 Drexel University
-              </a>{" "}
-              doing concentrations in AI/ML and Computer Systems. I recently
-              studied at{" "}
-              <a
-                href="https://www.upf.edu/en/"
-                rel="noopener noreferrer"
-                target="_blank"
-                className="text-muted hover:text-accent"
-              >
+              </InlineLink>{" "}
+              doing concentrations in AI/ML and Computer Systems. I also studied
+              abroad at{" "}
+              <InlineLink href="https://upf.edu/en/" logo={upfPng}>
+                {" "}
                 Universitat Pompeu Fabra
-              </a>{" "}
-              in Barcelona — an experience that reshaped how I view global
-              software development.
+              </InlineLink>{" "}
+              in Barcelona, which was one of the most incredible experiences of
+              my life.{" "}
             </motion.p>
             <motion.p
               variants={shouldReduceMotion ? {} : fadeUp}
@@ -213,35 +237,24 @@ export default function About() {
               variants={shouldReduceMotion ? {} : fadeUp}
               className="text-muted font-inter text-[15px] leading-relaxed lg:text-lg"
             >
-              From developing V2V charging systems at{" "}
-              <a
-                href="https://evbuddy.net"
-                rel="noopener noreferrer"
-                target="_blank"
-                className="text-muted hover:text-accent"
-              >
+              From developing V2V charging systems at{"  "}
+              <InlineLink href="https://ebbuddy.net" logo={evbuddyJpeg}>
                 EV Buddy
-              </a>{" "}
+              </InlineLink>{" "}
               to streamlining SDR production at{" "}
-              <a
-                href="https://epiqsolutions.com"
-                rel="noopener noreferrer"
-                target="_blank"
-                className="text-muted hover:text-accent"
+              <InlineLink
+                href="https://epiqsolutions.com/"
+                logo={epiqsolutionsJpeg}
               >
                 Epiq Solutions
-              </a>
-              , I thrive in high-stakes engineering environments. I hope to
-              continue challenging myself during my upcoming co-op at{" "}
-              <a
-                href="https://www.bms.com"
-                rel="noopener noreferrer"
-                target="_blank"
-                className="text-muted hover:text-accent"
-              >
+              </InlineLink>{" "}
+              and using agentic AI tools to drasticly reduce AWS deployment
+              overhead at{" "}
+              <InlineLink href="https://www.bms.com" logo={bmsJpeg}>
                 Bristol Myers Squibb
-              </a>{" "}
-              this summer.
+              </InlineLink>
+              , I thrive in high-stakes engineering environments. I hope to
+              continue challenging myself wherever I find myself next.{" "}
             </motion.p>
           </motion.div>
 

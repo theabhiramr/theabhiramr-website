@@ -7,7 +7,8 @@ import { fadeUp, stagger, inViewOptions } from "../utils/animations";
 
 function TimelineItem({ item, isLast }) {
   const orgLink = item.links?.find((l) => l.label === "Organization");
-  const footerLinks = item.links?.filter((l) => l.label !== "Organization") ?? [];
+  const footerLinks =
+    item.links?.filter((l) => l.label !== "Organization") ?? [];
 
   return (
     <motion.div
@@ -48,7 +49,7 @@ function TimelineItem({ item, isLast }) {
                         href={orgLink.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-content inline-flex items-center gap-1 transition-colors"
+                        className="text-muted hover:text-accent inline-flex items-center gap-1 transition-colors"
                       >
                         {item.org}
                         <HiArrowTopRightOnSquare size={11} />
@@ -115,14 +116,17 @@ function TimelineItem({ item, isLast }) {
 
           {/* Additional note */}
           {item.additional && (
-            <p className="text-muted text-[11px] sm:text-xs">{item.additional}</p>
+            <p className="text-muted text-[11px] sm:text-xs">
+              {item.additional}
+            </p>
           )}
 
           {/* Footer links */}
           {footerLinks.length > 0 && (
             <div className="flex gap-4">
               {footerLinks.map(({ label, href }) => {
-                const isGitHub = label === "GitHub" || href.includes("github.com");
+                const isGitHub =
+                  label === "GitHub" || href.includes("github.com");
                 return (
                   <a
                     key={href}
@@ -132,9 +136,15 @@ function TimelineItem({ item, isLast }) {
                     className="text-muted hover:text-accent group/link inline-flex items-center gap-1.5 text-xs transition-colors duration-200"
                   >
                     {isGitHub ? (
-                      <SiGithub size={14} className="transition-transform group-hover/link:scale-110" />
+                      <SiGithub
+                        size={14}
+                        className="transition-transform group-hover/link:scale-110"
+                      />
                     ) : (
-                      <HiArrowTopRightOnSquare size={14} className="transition-transform group-hover/link:scale-110" />
+                      <HiArrowTopRightOnSquare
+                        size={14}
+                        className="transition-transform group-hover/link:scale-110"
+                      />
                     )}
                     <span>{label}</span>
                   </a>

@@ -16,7 +16,6 @@ const skills = {
     "C#",
     "JavaScript",
     "TypeScript",
-    "Markdown",
     "R",
     "Dart",
     "Rust",
@@ -24,10 +23,8 @@ const skills = {
     "SQL",
   ],
   tools: [
-    "VS Code",
-    "IntelliJ",
-    "PyCharm",
     "Git",
+    "Vim",
     "Node.js",
     "React",
     "Expo",
@@ -35,8 +32,6 @@ const skills = {
     "Makefile",
     "Flutter",
     "SwiftUI",
-    "Jira",
-    "Lucid",
   ],
   cloudDevOps: [
     "AWS",
@@ -63,10 +58,10 @@ const workExperience = [
     location: "Princeton, NJ",
     image: bmsJpeg,
     content: [
-      "Simplified infrastructure provisioning across 75+ Cloud team projects by building a full stack, agentic GitHub template repo (Python, CloudFormation, Databricks/JWT authorization), that automates AWS Fargate/ALB deployment, abstracting away AWS complexity so developers could focus solely on code, cutting deployment time by 4 months.",
-      "Reduced alert noise across 500+ AWS accounts by architecting a Lambda-based classification pipeline that intercepts SQS messages, routing informational alerts to a dashboard and critical alerts to an email digest via SES. ",
-      "Onboarded 100+ new employees by building an AI chatbot powered by MDBase, BMS’s internal MCP knowledge base, that answers user questions and explains cloud operations in real time, replacing static documentation with interactive, context-aware support. ",
-      "Automated project governance across 20+ projects by building a requirements-driven Claude skill that parses spec docs into Jira-ready user stories and epics, with a digest of available tasks, functioning as a virtual project manager.",
+      "Built a GitHub template repo (Python, CloudFormation, Databricks JWT auth) that automates AWS Fargate/ALB deployment; adopted by 75+ projects, cutting new-service setup from 4 weeks to 4 days.",
+      "Architected a Lambda pipeline that classifies SQS alerts from 500+ AWS accounts, routing informational alerts to a dashboard and critical alerts to an SES digest, reducing email alert volume by 80%.",
+      "Built an AI onboarding assistant backed by an MCP server on Amazon Bedrock AgentCore, running RAG over internal Confluence docs; used by 100+ new hires to answer cloud operations questions.",
+      "Built a Claude skill that converts requirements documentation into Jira epics and user stories, adopted across 20+ projects and replacing 40+ hours of manual ticket writing per project.",
     ],
     links: [{ label: "Organization", href: "https://www.bms.com" }],
   },
@@ -77,10 +72,9 @@ const workExperience = [
     location: "Mount Airy, MD",
     image: epiqsolutionsJpeg,
     content: [
-      "Programmed JSON interfaces for software defined radios (SDRs) in Python, adhering to development and operations (DevOps) practices to improve code performance by 15%",
-      "Built unified VITA49 packet parser libraries for 32-bit SDR architectures using Test Driven Development (TDD), improving production testing efficiency by 20%",
-      "Designed Linux user interfaces (UIs) in Python for test stations using PyQt and Matplotlib modules to streamline production testing procedures",
-      "Tested 200+ digital, tuner and reference modules in SDRs for appropriate phase noise and power distribution, hitting quality assurance (QA) targets",
+      "Built unified VITA49 packet parser libraries in Python for 32-bit SDR architectures using TDD, improving production testing efficiency by 20%.",
+      "Built Python libraries that automate manual SDR test procedures via JSON control interfaces, cutting per-unit test time by 15%.",
+      "Developed PyQt/Matplotlib test-station UIs on Linux machines used to validate 200+ SDR modules for phase noise and power distribution.",
     ],
     links: [{ label: "Organization", href: "https://epiqsolutions.com" }],
   },
@@ -91,16 +85,50 @@ const workExperience = [
     location: "Edison, NJ",
     dates: "Jun 2023 - Sep 2023",
     content: [
-      "Researched EV charging protocols (CCS, CHAdeMO) and developed technical specifications for vehicle-to-vehicle charging solution, informing prototype architecture",
-      "Programmed sniffer data parsing software in C++ and Python to analyze EV charging protocols, improving success of prototype by 45%",
-      "Used OpenEVSE Arduino embedded system to build a prototype architecture that interfaced with RS485 and CAN protocols used in EVs",
-      "Developed user experience (UX) flow for a social app over 50+ Figma design iterations to electric vehicle (EV) owners",
+      "Wrote C++/Python tools to parse sniffed EV charging traffic, used by the hardware team to debug CCS and CHAdeMO handshakes.",
+      "Wrote technical specifications for a vehicle-to-vehicle charging system based on CCS and CHAdeMO protocol research, defining the prototype’s architecture.",
+      "Built an OpenEVSE/Arduino prototype that communicates over EV CAN and RS485 busses.",
     ],
     links: [{ label: "Organization", href: "https://evbuddy.net" }],
   },
 ];
 
 const projects = [
+  {
+    title: "ConnectIQ",
+    org: "School of Computing and Information Sciences, Senior Design Project",
+    dates: "Sep 2026 - Present",
+    content:
+      "A relationship-intelligence platform that turns unstructured data from business cards, email threads, and local news into ranked networking leads via LLM entity extraction and RAG semantic search over PostgreSQL vector embeddings.",
+    technologies: ["JavaScript", "LangChain", "AWS", "PostgreSQL"],
+    links: [
+      {
+        label: "Visit",
+        href: "https://seniorproject.cci.drexel.edu/project/d6ace2ca-f020-484c-b2ac-110690a1f356/",
+      },
+    ],
+  },
+  {
+    title: "Portfolio Website",
+    dates: "Ongoing",
+    content:
+      "An interactive and user-friendly portfolio website inspired by websites like Linear, GitHub and Vercel. Built with React, Vite and Tailwind CSS, and deployed on Firebase.",
+    technologies: [
+      "JavaScript",
+      "React",
+      "Tailwind CSS",
+      "Vite",
+      "Cloudflare Pages",
+    ],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/theabhiramr/theabhiramr-website",
+      },
+      { label: "Visit", href: "https://theabhiramr.dev/" },
+    ],
+  },
+
   {
     title: "Janata",
     org: "Chinmaya Mission",
@@ -124,28 +152,7 @@ const projects = [
     ],
   },
   {
-    title: "Portfolio Website",
-    dates: "Apr 2025 - Present",
-    content:
-      "An interactive and user-friendly portfolio website inspired by websites like Linear, GitHub and Vercel. Built with React, Vite and Tailwind CSS, and deployed on Firebase.",
-    technologies: [
-      "JavaScript",
-      "React",
-      "Tailwind CSS",
-      "Vite",
-      "Cloudflare Pages",
-    ],
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/theabhiramr/theabhiramr-website",
-      },
-      { label: "Visit", href: "https://theabhiramr.dev/" },
-    ],
-  },
-  {
     title: "CrashMath",
-    org: "College of Computing & Informatics, Drexel University",
     dates: "Jan 2023 - Jun 2023",
     content:
       "A gamified calculus learning platform that leverages intelligent tutoring chatbot to provide personalized problem-solving assistance.",

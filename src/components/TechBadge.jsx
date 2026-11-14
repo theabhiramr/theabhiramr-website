@@ -35,6 +35,7 @@ import {
   SiMysql,
   SiLucid,
   SiTensorflow,
+  SiNeovim,
 } from "react-icons/si";
 import { FaNodeJs, FaHtml5, FaFlutter } from "react-icons/fa6";
 import { TbBrandCSharp, TbBrandVite } from "react-icons/tb";
@@ -322,6 +323,11 @@ export const icons = {
     url: "https://www.tensorflow.org/",
     icon: <SiTensorflow size={iconSize} className="mr-2" />,
     label: "TensorFlow",
+  },
+  Vim: {
+    url: "https://neovim.io/",
+    icon: <SiNeovim size={iconSize} className="mr-2" />,
+    label: "Vim",
   },
 };
 
