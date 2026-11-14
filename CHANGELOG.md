@@ -2,6 +2,14 @@
 
 All changes to this project are documented in this file.
 
+## v2.3.0
+
+- added new project
+- updated bio to add logo
+- updated work experience bullets
+- updated skills
+- updated resume file
+
 ## v2.2.2
 
 - added crash error message (you will hopefully never see this)
