@@ -1,5 +1,5 @@
 import React from "react";
-import { icons } from "./TechBadge";
+import { icons } from "../constants/icons";
 
 const TechTile = ({ techString }) => {
   const tech = icons[techString];
