@@ -179,8 +179,7 @@ const education = [
       },
       {
         label: "Activities",
-        value:
-          "Drexel Society of Artificial Intelligence, Drexel Young Democratic Socialists of America",
+        value: "Drexel Young Democratic Socialists of America",
       },
     ],
     links: [{ label: "Organization", href: "https://drexel.edu/cs" }],

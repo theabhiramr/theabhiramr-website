@@ -39,7 +39,7 @@ function InlineLink({ href, logo, children }) {
         <img
           src={logo}
           alt=""
-          className="mr-1.5 inline-block h-4 w-4 rounded object-cover align-[-0.2em] lg:h-5 lg:w-5 lg:align-[-0.25em]"
+          className="mr-1.5 inline-block h-4 w-4 rounded object-cover align-[-0.2em] transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110 lg:h-5 lg:w-5 lg:align-[-0.25em]"
         />
       )}
       <span className="underline decoration-dotted decoration-1 underline-offset-4">
@@ -228,10 +228,12 @@ export default function About() {
               variants={shouldReduceMotion ? {} : fadeUp}
               className="text-muted font-inter text-[15px] leading-relaxed lg:text-lg"
             >
-              I have worked on bridging the gap between LLMs and practical
-              education and building community-driven social platforms in my
-              projects. I believe that if there is a better way to do something,
-              I can build it.
+              I have worked on bridging the gap between LLMs and their real
+              world applications along with building community-driven social
+              platforms in my projects. I believe that if there is a better way
+              to do something, I can build it. I am also a strong proponent of
+              the open-source movement and developing in an ethical and
+              responsible manner, especially when it comes to AI.
             </motion.p>
             <motion.p
               variants={shouldReduceMotion ? {} : fadeUp}

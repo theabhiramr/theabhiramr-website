@@ -82,7 +82,6 @@ export const icons = {
     icon: <SiVercel size={iconSize} className="mr-2" />,
     label: "Vercel",
   },
-  Tamagui: { url: "https://tamagui.dev/", icon: "", label: "Tamagui" },
   TypeScript: {
     url: "https://www.typescriptlang.org/",
     icon: <SiTypescript size={iconSize} className="mr-2" />,
@@ -160,7 +159,7 @@ export const icons = {
   },
   Makefile: {
     url: "https://www.gnu.org/software/make/",
-    icon: "",
+    icon: <SiGnu size={iconSize} className="mr-2" />,
     label: "Makefile",
   },
   Assembly: {
