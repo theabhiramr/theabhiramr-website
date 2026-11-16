@@ -240,7 +240,7 @@ export default function About() {
               className="text-muted font-inter text-[15px] leading-relaxed lg:text-lg"
             >
               From developing V2V charging systems at{"  "}
-              <InlineLink href="https://ebbuddy.net" logo={evbuddyJpeg}>
+              <InlineLink href="https://evbuddy.net" logo={evbuddyJpeg}>
                 EV Buddy
               </InlineLink>{" "}
               to streamlining SDR production at{" "}
