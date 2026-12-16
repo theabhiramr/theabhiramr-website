@@ -4,8 +4,14 @@
  * @version 2.4.0
  * @author Abhi Ramachandran
  */
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  AnimatePresence,
+} from "framer-motion";
+import Gallery from "./Gallery";
 import TechBadge from "./TechBadge";
 import { SiGithub } from "react-icons/si";
 import { HiMapPin, HiArrowTopRightOnSquare } from "react-icons/hi2";
@@ -19,39 +25,60 @@ import { fadeUp, stagger, inViewOptions } from "../utils/animations";
  * @returns {JSX.Element|null} The rendered media element or null if no media is available.
  */
 function ProjectMedia({ item }) {
-  const [first, ...rest] = item.screenshots ?? [];
+  const [open, setOpen] = useState(false);
+  const shots = item.screenshots ?? [];
+  const [first, ...rest] = shots;
   const Logo = item.logo;
   if (!first && !Logo) return null;
 
+  const box =
+    "ring-border bg-surface relative aspect-video w-full overflow-hidden rounded-lg ring-1 sm:max-w-xl";
+
+  if (!first) {
+    return (
+      <div className={`${box} flex items-center justify-center`}>
+        <Logo
+          role="img"
+          aria-label={item.title}
+          className="text-content h-10 w-auto"
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="ring-border bg-surface relative aspect-video w-full overflow-hidden rounded-lg ring-1 sm:max-w-xl">
-      {first ? (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={`Open ${item.title} screenshots`}
+        className={`${box} group block cursor-zoom-in`}
+      >
         <img
           src={first.src}
           alt={first.alt}
           loading="lazy"
-          className="h-full w-full object-cover object-top"
+          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
         />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center">
-          {Logo && (
-            <Logo
-              role="img"
-              aria-label={item.title}
-              className="text-content h-10 w-auto"
-            />
-          )}
-        </div>
-      )}
-      {rest.length > 0 && (
-        <span className="absolute right-2 bottom-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
-          +{rest.length}
-        </span>
-      )}
-    </div>
+        {rest.length > 0 && (
+          <span className="absolute right-2 bottom-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
+            +{rest.length}
+          </span>
+        )}
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <Gallery
+            images={shots}
+            title={item.title}
+            onClose={() => setOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+    </>
   );
 }
-
 /**
  * @function TimelineItem
  * @description Renders a single item in the timeline, including its media, title, organization, dates, technologies, content, and links.
