@@ -1,3 +1,9 @@
+/**
+ * @file assets/index.js
+ * @description Barrel file for assets
+ * @version 2.4.0
+ * @author Abhi Ramachandran
+ */
 import Logo from "./brand/logo.svg?react";
 import profilePng from "./brand/profile.png";
 import evbuddyJpeg from "./orgs/evbuddy.jpg";
