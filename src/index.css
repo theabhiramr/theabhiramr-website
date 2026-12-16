@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-accent: #0ea5e9; /* sky-500 */
   --color-accent-dark: #0369a1; /* sky-700 */

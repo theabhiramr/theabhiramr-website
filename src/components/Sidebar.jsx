@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useTheme } from "../context/ThemeContext";
-import { logoLight, logoDark } from "../assets";
+import { Logo } from "../assets";
 import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
@@ -13,7 +12,6 @@ const navItems = [
 
 export default function Sidebar({ activeSection }) {
   const navigate = useNavigate();
-  const { theme } = useTheme();
 
   const handleNavClick = (path) => {
     navigate(path);
@@ -26,12 +24,10 @@ export default function Sidebar({ activeSection }) {
         <header className="space-y-4">
           {includeLogo && (
             <div className="flex items-center gap-4">
-              <img
-                src={
-                  theme === "dark" || theme === "system" ? logoDark : logoLight
-                }
-                alt="Logo"
-                className="h-8 w-8"
+              <Logo
+                role="img"
+                aria-label="Logo"
+                className="text-content h-8 w-8"
               />
             </div>
           )}

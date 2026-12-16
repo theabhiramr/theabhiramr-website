@@ -1,3 +1,8 @@
+/**
+ * @file Contains the data for the portfolio website, including skills, work experience, projects, and education.
+ * @author Abhi Ramachandran
+ * @version 2.3.0
+ * */
 import {
   epiqsolutionsJpeg,
   evbuddyJpeg,
@@ -159,7 +164,10 @@ const projects = [
     technologies: ["JavaScript", "CSS", "HTML", "Firebase", "OpenAI API"],
     additional:
       "Unfortunately, the backend of this app is no longer functional.",
-    links: [{ label: "Visit", href: "https://crashmath-16dc6.web.app/" }],
+    links: [
+      { label: "GitHub", href: "https://github.com/theabhiramr/crashmath" },
+      { label: "Visit", href: "https://crashmath-16dc6.web.app/" },
+    ],
   },
 ];
 
