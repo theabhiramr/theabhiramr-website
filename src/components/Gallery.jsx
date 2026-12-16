@@ -1,21 +1,27 @@
 /**
  * @file Gallery.jsx
  * @description A React component that renders a gallery of images with a lightbox feature.
- * @version 1.1.0
+ * @version 1.3.0
  * @author Abhi Ramachandran
  **/
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { HiXMark, HiChevronLeft, HiChevronRight } from "react-icons/hi2";
-import { useMediaQuery } from "../hooks/useMediaQuery";
-
-// A soft ease-out so a picked screenshot glides in rather than snapping.
-const SLIDE = { duration: 0.4, ease: [0.22, 1, 0.36, 1] };
 
 /**
  * @function Gallery
- * @description Renders a gallery of images with a lightbox feature.
+ * @description Renders a gallery of images with a lightbox feature. The screenshots sit
+ * side by side in a native scroll-snap track, so swiping (touch or trackpad) uses the
+ * browser's own momentum and settles on one screenshot at a time. It loops: a copy of
+ * the last screenshot sits before the first and a copy of the first after the last, and
+ * once scrolling stops on a copy the track jumps (invisibly) to the real screenshot.
  * @param {Object} props - The component props.
  * @param {Array<Object>} props.images - An array of image objects containing src and alt properties.
  * @param {number} props.startIndex - The index of the image to display first in the lightbox.
@@ -25,39 +31,113 @@ const SLIDE = { duration: 0.4, ease: [0.22, 1, 0.36, 1] };
  */
 export default function Gallery({ images, startIndex = 0, title, onClose }) {
   const [currentIndex, setCurrentIndex] = useState(startIndex);
+  const indexRef = useRef(startIndex);
+  const trackRef = useRef(null);
   const closeRef = useRef(null);
   const count = images.length;
-  const image = images[currentIndex];
-  const isDesktop = useMediaQuery("(min-width: 640px)");
   const reduceMotion = useReducedMotion();
 
-  const [nav, setNav] = useState({ dir: 0, slide: false });
+  // Track order when looping: [copy of last, ...images, copy of first].
+  const loop = count > 1;
+  const offset = loop ? 1 : 0; // track position of the real first screenshot
+  const slides = loop
+    ? [
+        { ...images[count - 1], copy: "start" },
+        ...images,
+        { ...images[0], copy: "end" },
+      ]
+    : images;
 
-  const variants = {
-    enter: ({ dir, slide }) =>
-      slide && !reduceMotion
-        ? { opacity: 0, x: dir * 80 }
-        : { opacity: 1, x: 0 },
-    center: { opacity: 1, x: 0, transition: SLIDE },
-    exit: ({ dir, slide }) =>
-      slide && !reduceMotion
-        ? { opacity: 0, x: dir * -80, transition: SLIDE }
-        : { opacity: 0, transition: { duration: 0 } },
+  const trackPos = () => {
+    const track = trackRef.current;
+    return track?.clientWidth
+      ? Math.round(track.scrollLeft / track.clientWidth)
+      : 0;
   };
 
-  const go = useCallback(
-    (step, slide = true) => {
-      setNav({ dir: step, slide });
-      setCurrentIndex((i) => (i + step + count) % count);
+  // Scroll the track to a slide position (copies included).
+  const scrollToSlide = useCallback(
+    (pos, smooth = true) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const target = Math.max(0, Math.min(count + 2 * offset - 1, pos));
+      track.scrollTo({
+        left: target * track.clientWidth,
+        behavior: smooth && !reduceMotion ? "smooth" : "instant",
+      });
     },
-    [count],
+    [count, offset, reduceMotion],
+  );
+
+  const scrollToIndex = useCallback(
+    (i, smooth = true) => scrollToSlide(i + offset, smooth),
+    [scrollToSlide, offset],
+  );
+
+  const settle = useCallback(() => {
+    if (!loop) return;
+    const pos = trackPos();
+    if (pos === 0) scrollToSlide(count, false);
+    else if (pos === count + 1) scrollToSlide(1, false);
+  }, [loop, count, scrollToSlide]);
+
+  const go = useCallback(
+    (step) => {
+      settle();
+      scrollToSlide(trackPos() + step);
+    },
+    [settle, scrollToSlide],
   );
 
   const select = (i) => {
-    if (i === currentIndex) return;
-    setNav({ dir: Math.sign(i - currentIndex), slide: true });
-    setCurrentIndex(i);
+    settle();
+    const current = indexRef.current;
+    if (loop && current === count - 1 && i === 0) scrollToSlide(count + 1);
+    else if (loop && current === 0 && i === count - 1) scrollToSlide(0);
+    else scrollToIndex(i);
   };
+
+  const handleScroll = () => {
+    if (!trackRef.current?.clientWidth) return;
+    const i = (trackPos() - offset + count) % count;
+    if (i !== indexRef.current) {
+      indexRef.current = i;
+      setCurrentIndex(i);
+    }
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!loop || !track) return;
+    if ("onscrollend" in window) {
+      track.addEventListener("scrollend", settle);
+      return () => track.removeEventListener("scrollend", settle);
+    }
+    let timer;
+    const onScroll = () => {
+      clearTimeout(timer);
+      timer = setTimeout(settle, 120);
+    };
+    track.addEventListener("scroll", onScroll);
+    return () => {
+      clearTimeout(timer);
+      track.removeEventListener("scroll", onScroll);
+    };
+  }, [loop, settle]);
+
+  useLayoutEffect(() => {
+    scrollToIndex(startIndex, false);
+  }, [startIndex, scrollToIndex]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const observer = new ResizeObserver(() =>
+      scrollToIndex(indexRef.current, false),
+    );
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [scrollToIndex]);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -74,14 +154,22 @@ export default function Gallery({ images, startIndex = 0, title, onClose }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") go(-1);
-      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(-1);
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        go(1);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [go, onClose]);
 
   const stop = (e) => e.stopPropagation();
+  const arrow =
+    "absolute top-1/2 hidden -translate-y-1/2 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20 sm:block";
 
   return createPortal(
     <motion.div
@@ -99,35 +187,39 @@ export default function Gallery({ images, startIndex = 0, title, onClose }) {
           ref={closeRef}
           onClick={onClose}
           aria-label="Close gallery"
-          className="ml-auto rounded-full p-2.5 transition-colors hover:bg-white/10"
+          className="rounded-full p-2.5 transition-colors hover:bg-white/10"
         >
           <HiXMark size={22} />
         </button>
       </div>
 
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-16">
-        <AnimatePresence mode="popLayout" initial={false} custom={nav}>
-          <motion.img
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            onClick={stop}
-            className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
-            draggable={false}
-            custom={nav}
-            variants={variants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            drag={count > 1 ? "x" : false}
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={isDesktop ? 0.2 : 0.8}
-            onDragEnd={(_, { offset }) => {
-              if (offset.x < -60) go(1, false);
-              else if (offset.x > 60) go(-1, false);
-            }}
-          />
-        </AnimatePresence>
+      <div className="relative min-h-0 flex-1">
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="flex h-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {slides.map((img, pos) => (
+            <div
+              key={img.copy ? `${img.src}-copy-${img.copy}` : img.src}
+              className="flex h-full w-full shrink-0 snap-center snap-always items-center justify-center px-4 sm:px-16"
+              aria-hidden={Boolean(img.copy) || pos - offset !== currentIndex}
+            >
+              <img
+                src={img.src}
+                alt={img.copy ? "" : img.alt}
+                onClick={stop}
+                draggable={false}
+                loading={
+                  img.copy || Math.abs(pos - offset - startIndex) <= 1
+                    ? "eager"
+                    : "lazy"
+                }
+                className="max-h-full max-w-full rounded-lg object-contain shadow-2xl select-none"
+              />
+            </div>
+          ))}
+        </div>
 
         {count > 1 && (
           <>
@@ -137,7 +229,7 @@ export default function Gallery({ images, startIndex = 0, title, onClose }) {
                 go(-1);
               }}
               aria-label="Previous screenshot"
-              className="absolute left-2 hidden rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:left-4 sm:block"
+              className={`${arrow} left-2 sm:left-4`}
             >
               <HiChevronLeft size={24} />
             </button>
@@ -147,7 +239,7 @@ export default function Gallery({ images, startIndex = 0, title, onClose }) {
                 go(1);
               }}
               aria-label="Next screenshot"
-              className="absolute right-2 hidden rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:right-4 sm:block"
+              className={`${arrow} right-2 sm:right-4`}
             >
               <HiChevronRight size={24} />
             </button>
