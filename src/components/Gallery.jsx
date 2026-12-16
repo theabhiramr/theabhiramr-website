@@ -1,7 +1,7 @@
 /**
  * @file Gallery.jsx
  * @description A React component that renders a gallery of images with a lightbox feature.
- * @version 1.3.0
+ * @version 1.3.1
  * @author Abhi Ramachandran
  **/
 import {
@@ -89,12 +89,11 @@ export default function Gallery({ images, startIndex = 0, title, onClose }) {
     [settle, scrollToSlide],
   );
 
+  // Previews scroll straight to the tapped screenshot, passing every slide
+  // in between. Only the arrows and keys wrap around through the copies.
   const select = (i) => {
     settle();
-    const current = indexRef.current;
-    if (loop && current === count - 1 && i === 0) scrollToSlide(count + 1);
-    else if (loop && current === 0 && i === count - 1) scrollToSlide(0);
-    else scrollToIndex(i);
+    scrollToIndex(i);
   };
 
   const handleScroll = () => {
