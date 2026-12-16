@@ -1,3 +1,9 @@
+/**
+ * @file Timeline.jsx
+ * @description A React component that renders a timeline of items, such as work experience or projects.
+ * @version 2.4.0
+ * @author Abhi Ramachandran
+ */
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import TechBadge from "./TechBadge";
@@ -5,6 +11,55 @@ import { SiGithub } from "react-icons/si";
 import { HiMapPin, HiArrowTopRightOnSquare } from "react-icons/hi2";
 import { fadeUp, stagger, inViewOptions } from "../utils/animations";
 
+/**
+ * @function ProjectMedia
+ * @description Renders the media (screenshots or logo) for a project item in the timeline.
+ * @param {Object} props - The component props.
+ * @param {Object} props.item - The timeline item containing media information.
+ * @returns {JSX.Element|null} The rendered media element or null if no media is available.
+ */
+function ProjectMedia({ item }) {
+  const [first, ...rest] = item.screenshots ?? [];
+  const Logo = item.logo;
+  if (!first && !Logo) return null;
+
+  return (
+    <div className="ring-border bg-surface relative aspect-video w-full overflow-hidden rounded-lg ring-1 sm:max-w-xl">
+      {first ? (
+        <img
+          src={first.src}
+          alt={first.alt}
+          loading="lazy"
+          className="h-full w-full object-cover object-top"
+        />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center">
+          {Logo && (
+            <Logo
+              role="img"
+              aria-label={item.title}
+              className="text-content h-10 w-auto"
+            />
+          )}
+        </div>
+      )}
+      {rest.length > 0 && (
+        <span className="absolute right-2 bottom-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
+          +{rest.length}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * @function TimelineItem
+ * @description Renders a single item in the timeline, including its media, title, organization, dates, technologies, content, and links.
+ * @param {Object} props - The component props.
+ * @param {Object} props.item - The timeline item to render.
+ * @param {boolean} props.isLast - Indicates if this is the last item in the timeline.
+ * @returns {JSX.Element} The rendered timeline item.
+ */
 function TimelineItem({ item, isLast }) {
   const orgLink = item.links?.find((l) => l.label === "Organization");
   const footerLinks =
@@ -28,6 +83,7 @@ function TimelineItem({ item, isLast }) {
 
       <div className="hover:border-border/40 hover:bg-surface/40 -m-3 rounded-2xl border border-transparent p-3 transition-all duration-300 sm:-m-4 sm:p-4">
         <div className="flex flex-col gap-4">
+          <ProjectMedia item={item} />
           {/* Header */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex min-w-0 items-start gap-4">
@@ -158,6 +214,13 @@ function TimelineItem({ item, isLast }) {
   );
 }
 
+/**
+ * @function Timeline
+ * @description Renders a timeline of items, such as work experience or projects.
+ * @param {Object} props - The component props.
+ * @param {Array} props.items - An array of timeline items to render.
+ * @returns {JSX.Element|null} The rendered timeline or null if no items are provided.
+ */
 export default function Timeline({ items = [] }) {
   const ref = useRef(null);
   const inView = useInView(ref, inViewOptions);

@@ -1,7 +1,7 @@
 /**
  * @file Contains the data for the portfolio website, including skills, work experience, projects, and education.
  * @author Abhi Ramachandran
- * @version 2.3.0
+ * @version 2.4.0
  * */
 import {
   epiqsolutionsJpeg,
@@ -11,6 +11,27 @@ import {
   upfPng,
   hhsPng,
 } from "../assets";
+
+import Logo from "../assets/brand/logo.svg?react";
+import VeredaLogo from "../assets/projects/vereda/logo.svg?react";
+
+const shotFiles = import.meta.glob("../assets/projects/*/*.webp", {
+  eager: true,
+  import: "default",
+});
+
+/**
+ * @function screenshotsFor
+ * @description Retrieves and formats screenshot data for a given project name and label.
+ * @param {string} name - The name of the project to filter screenshots for.
+ * @param {string} label - The label to use for the alt text of the screenshots.
+ * @returns {Array<Object>} An array of objects containing the src and alt text for each screenshot.
+ */
+const screenshotsFor = (name, label) =>
+  Object.entries(shotFiles)
+    .filter(([path]) => path.includes(`/projects/${name}/`))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, src], i) => ({ src, alt: `${label} screenshot ${i + 1}` }));
 
 const skills = {
   programmingLanguages: [
@@ -100,8 +121,9 @@ const workExperience = [
 
 const projects = [
   {
-    title: "ConnectIQ",
-    org: "School of Computing and Information Sciences, Senior Design Project",
+    title: "Vereda",
+    logo: VeredaLogo,
+    org: "Drexel School of Computing and Information Sciences, Senior Design Project",
     dates: "Sep 2026 - Present",
     content:
       "A relationship-intelligence platform that turns unstructured data from business cards, email threads, and local news into ranked networking leads via LLM entity extraction and RAG semantic search over PostgreSQL vector embeddings.",
@@ -115,15 +137,16 @@ const projects = [
   },
   {
     title: "Portfolio Website",
+    logo: Logo,
     dates: "Ongoing",
     content:
-      "An interactive and user-friendly portfolio website inspired by websites like Linear, GitHub and Vercel. Built with React, Vite and Tailwind CSS, and deployed on Firebase.",
+      "An interactive and user-friendly portfolio website inspired by websites like Linear, GitHub and Vercel. Built with React, Vite and Tailwind CSS, and deployed on Cloudflare Workers.",
     technologies: [
       "JavaScript",
       "React",
       "Tailwind CSS",
       "Vite",
-      "Cloudflare Pages",
+      "Cloudflare Workers",
     ],
     links: [
       {
@@ -136,6 +159,7 @@ const projects = [
 
   {
     title: "Janata",
+    screenshots: screenshotsFor("janata", "Janata"),
     org: "Chinmaya Mission",
     dates: "Aug 2025 - Aug 2026",
     content:
@@ -158,6 +182,8 @@ const projects = [
   },
   {
     title: "CrashMath",
+    screenshots: screenshotsFor("crashmath", "CrashMath"),
+    org: "Drexel School of Computing and Information Sciences",
     dates: "Jan 2023 - Jun 2023",
     content:
       "A gamified calculus learning platform that leverages intelligent tutoring chatbot to provide personalized problem-solving assistance.",

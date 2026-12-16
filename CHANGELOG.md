@@ -2,6 +2,13 @@
 
 All changes to this project are documented in this file.
 
+## v2.4.0
+
+- updated new project
+- converted project images to webp format for improved performance
+- used svgs for some icons to improve performance
+- added images to project cards
+
 ## v2.3.0
 
 - added new project
