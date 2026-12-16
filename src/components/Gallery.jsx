@@ -1,7 +1,7 @@
 /**
  * @file Gallery.jsx
  * @description A React component that renders a gallery of images with a lightbox feature.
- * @version 2.4.0
+ * @version 1.1.0
  * @author Abhi Ramachandran
  **/
 import { useCallback, useEffect, useRef, useState } from "react";
